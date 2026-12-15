@@ -28,7 +28,7 @@ def should_skip_file(path:Path) -> bool:
 
     with path.open("rb") as f:
         start = f.read(1024)
-        if b"x\x00" in start:
+        if b"\x00" in start:
             return True
 
     return False
@@ -51,5 +51,5 @@ def scan_path(root: Path) -> list[Finding]:
     else:
         for file in iter_files(root):
             findings.extend(scan_file(file))
-            
+
     return findings
