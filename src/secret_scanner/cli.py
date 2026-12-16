@@ -1,6 +1,9 @@
+from pathlib import Path
+from rich import print
+from secret_scanner.scanner import scan_path
 import typer
 
-app = typer.Typer(help="Find leaked secret in files and Git history")
+app = typer.Typer(help="Find leaked secrets in files and Git history")
 
 @app.callback()
 def main() -> None:
@@ -8,6 +11,10 @@ def main() -> None:
 
 
 @app.command()
-def scan() -> None:
+def scan(path: Path = typer.Argument(Path("."), exists=True, help="Folder to scan")) -> None:
     """Scan a folder for secrets."""
-    typer.echo("Nothing to scan yet -- functionality coming soon!")
+    findings = scan_path(path)
+    for f in findings:
+        print(f"{f.file}:{f.line_number} {f.rule_id}")
+    raise typer.Exit(code=1 if findings else 0)
+
