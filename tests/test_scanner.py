@@ -1,5 +1,4 @@
 from typer.testing import CliRunner
-
 from secret_scanner.cli import app
 from secret_scanner.scanner import scan_path
 

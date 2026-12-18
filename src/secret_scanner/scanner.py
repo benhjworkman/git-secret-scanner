@@ -1,6 +1,7 @@
 import re
 from pathlib import Path
 from secret_scanner.models import Finding
+from secret_scanner.rules import RULES
 
 SKIP_DIRS = {".git", ".venv", "node_modules", "__pycache__"}
 MAX_FILE_SIZE = 1_000_000
@@ -37,8 +38,12 @@ def scan_file(path: Path) -> list[Finding]:
     findings = []
     with open(path, encoding="utf-8", errors="ignore") as f:
         for line_number, line in enumerate(f, start=1):
-            for match in AWS_KEY_REGEX.finditer(line):
-                findings.append(Finding(path, line_number, AWS_RULE_ID, match.group()))
+            for rule in RULES:
+                for match in rule.pattern.finditer(line):
+                    value = match.group(1) if rule.pattern.groups else match.group(0)
+                    if rule.is_secret is not None and not rule.is_secret(value):
+                        continue
+                    findings.append(Finding(path, line_number, rule.id, value))
 
     return findings
     
