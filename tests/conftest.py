@@ -6,7 +6,7 @@ def aws_key() -> str:
 
 @pytest.fixture
 def rule_examples() -> dict[str, tuple[str, str]]:
-    """rule id -> (a line that should match, a near miss that should not). """
+    """rule id : (a line that should match, a near miss that should not). """
     return {
         "aws-access-key-id": (
             "AKIA" + "T3ST" * 4,               # AKIA + 16
