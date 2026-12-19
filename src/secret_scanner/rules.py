@@ -11,7 +11,6 @@ class Rule:
 
 PLACEHOLDERS = {"changeme", "password", "<your-password>", "example", "xxxxxxxx"}
 
-
 def _looks_like_real_password(value: str) -> bool:
     v = value.lower()
     if v in PLACEHOLDERS:
