@@ -23,7 +23,7 @@ def test_rule_ignores_near_miss(rule_id, rule_examples):
 @pytest.mark.parametrize(
     "line, expected",
     [
-        ('password = "hunter2hunter2"', True),
+        ('password = "hunter2hunter2"', True), # secret-scanner:allow
         ('password = os.environ["X"]', False),
         ('password = ""', False),
         ('password = "changeme"', False),
