@@ -4,7 +4,7 @@ from pathlib import Path
 IGNORE_FILE_NAME = ".secretscannerignore"
 ALLOW_MARKER = "secret-scanner:allow"
 
-def load_ignored_patterns(root: Path) -> list[str]:
+def load_ignore_patterns(root: Path) -> list[str]:
     """Read .secretscannerignore from root, skipping black lines and comments."""
     ignore_file = root / IGNORE_FILE_NAME
     if not ignore_file.is_file():
