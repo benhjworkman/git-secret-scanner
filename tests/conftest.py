@@ -69,3 +69,16 @@ def rule_examples() -> dict[str, tuple[str, str]]:
             'password = "' + "short" + '"',      # under 8 characters
         ),
     }
+
+
+@pytest.fixture
+def random_token() -> str:
+    """Fake 40-character token that looks random but matches non rule:
+    
+    random.Random(1234) always produces the same, so the test gets the same token every run."""
+
+    import random
+    import string
+
+    alphabet = string.ascii_letters + string.digits
+    return "".join(random.Random(1234).choices(alphabet, k=40))
