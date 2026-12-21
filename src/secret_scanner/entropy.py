@@ -8,7 +8,7 @@ MIN_LENGTH = 20
 BASE64_THRESHOLD = 4.5
 HEX_THRESHOLD = 3.0
 
-QUOTED_TEXT_RE = re.compile(r"""["']([A-Za-z0-0+/=_-]{20,})["']""")
+QUOTED_TEXT_RE = re.compile(r"""["']([A-Za-z0-9+/=_-]{20,})["']""")
 ASSIGNED_TEXT_RE = re.compile(r"""[:=]\s*([A-Za-z0-9+/=_-]{20,})""")
 HEX_RE = re.compile(r"^[0-9a-fA-F]+$")
 UUID_RE = re.compile(

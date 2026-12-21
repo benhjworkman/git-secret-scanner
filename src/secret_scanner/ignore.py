@@ -26,8 +26,8 @@ def is_ignored(relative_path: Path, patterns: list[str]) -> bool:
         elif "/" in pattern:
             if fnmatch(path_str, pattern):
                 return True
-            elif fnmatch(relative_path.name, pattern):
-                return True
+        elif fnmatch(relative_path.name, pattern):
+            return True
     return False
 
 def is_allowed_line(line: str) -> bool:

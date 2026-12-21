@@ -13,7 +13,7 @@ def entropy_findings(findings):
     ("", 0.0),
     ("aaaa", 0.0),
     ("ab", 1.0),
-    ("passwowrd", 2.75),
+    ("password", 2.75),
 ],
 )
 
