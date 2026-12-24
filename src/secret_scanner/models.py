@@ -1,3 +1,4 @@
+import hashlib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -16,3 +17,28 @@ class Finding:
     line_number: int
     rule_id: str
     match: str
+
+    #for history scans
+    commit: str = ""
+    author: str = ""
+    date: str = ""
+
+    @property
+    def masked(self) -> str:
+        #mask a found secret
+        return mask(self.match)
+
+    @property
+    def fingerprint(self) -> str:
+        #SHA-256 hash of the secret: identifies without revealing it
+        return fingerprint(self.match)
+
+
+
+def mask(secret: str, visible: int = 4) -> str:
+    if len(secret) <= visible:
+        return "*" * len(secret)
+    return secret[:visible] + "*" * (len(secret) - visible)
+
+def fingerprint(secret: str) -> str:
+    return hashlib.sha256(secret.encode("utf-8")).hexdigest()
